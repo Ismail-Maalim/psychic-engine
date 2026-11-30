@@ -1,19 +1,14 @@
 ### GET request to example server
 GET https://examples.http-client.intellij.net/get
     ?generated-in=IntelliJ IDEA
-
+###
 ###Tum kitaplari listele
-#GET http://localhost:8080/api/books
-GET http://127.0.0.1:8080/api/books
+GET http://localhost:8080/api/books
+
 
 ###
 #ID'si belli olan bir kitabın verilerini getir
 GET http://localhost:8080/api/books/1
-
-###
-#Bir kitap ekle
-POST http://localhost:8080/api/books
-Content-Type:application/json
 
 ###
 #Bir Kitap Ekle
@@ -22,10 +17,77 @@ Content-Type: application/json
 
 {
     "id": 1,
-    "title":"Karanlık Oda Kuralları2",
+    "title": "Karanlık Oda Kuralları1",
     "author": "Robin Roe2"
 }
 
 ###
+#Kitap ekle
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+    "id": 3,
+    "title": "Game of thrones",
+    "author": "James Holdon"
+}
+
+###
+#Kitap ekle
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+    "id": 4,
+    "title": "The Lord of the Rings",
+    "author": "J.R.R. Tolkien"
+}
+
+###
+#Kitap ekle
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+    "id": 5,
+    "title": "The Little Prince",
+    "author": "Antoine de Saint-Exupéry"
+}
+
+###
+#Kitap ekle
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+    "id": 6,
+    "title": "Harry Potter and the Sorcerer's Stone",
+    "author": "J.K. Rowling"
+}
+
+###
+#Kitap ekle
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+    "id": 7,
+    "title": "And Then There Were None",
+    "author": "Agatha Christie"
+}
+
+###
+#Kitap ekle
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+    "id": 8,
+    "title": "Dream of the Red Chamber",
+    "author": "Cao Xueqin"
+}
+
+
+###
 #Kitabi Sil
-DELETE http://localhost:8080/api/books/1
+DELETE http://localhost:8080/api/books/4
