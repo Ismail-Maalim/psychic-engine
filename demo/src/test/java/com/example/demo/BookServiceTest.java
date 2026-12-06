@@ -122,15 +122,28 @@ public class BookServiceTest {
 
         boolean  result = bookService.deleteBookById(1L);
         boolean result2 = bookService.deleteBookById(12L);
-//        Assertions.assertTrue(result);
-//        Assertions.assertTrue(result2);
-//        Assertions.assertFalse(bookService.deleteBookById(13L));
-        assertFalse(result);
+        assertTrue(result);
 
         assertEquals(bookService.getBookById(3L).getTitle(), b3.getTitle());
         assertEquals(bookService.getBookById(2L).getTitle(), b2.getTitle());
         assertFalse(result2);
 
+    }
+
+    @Test
+    public void testDeleteBookAndCheckRemainingBooks() {
+        Book b1 = new Book(1L, "Kitap-1", "Yazar-1");
+        Book b2 = new Book(2L, "Kitap-2", "Yazar-2");
+        Book b3 = new Book(3L, "Kitap-3", "Yazar-3");
+        bookService.addBook(b1);
+        bookService.addBook(b2);
+        bookService.addBook(b3);
+
+        assertTrue(bookService.deleteBookById(2L));
+        assertNull(bookService.getBookById(2L));
+        assertEquals(2, bookService.getAllBooks().size());
+        assertSame(b1, bookService.getBookById(1L));
+        assertSame(b3, bookService.getBookById(3L));
     }
 
 }
