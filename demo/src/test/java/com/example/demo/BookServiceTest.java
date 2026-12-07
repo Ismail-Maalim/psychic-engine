@@ -133,4 +133,22 @@ public class BookServiceTest {
 
     }
 
+    @Test
+    public void testDeleteBookAndCheckRemainingBooks (){
+        Book b1 = new Book(1L,"Kitap-1","Yazar-1");
+        Book b2 = new Book(2L,"Kitap-2","Yazar-2");
+        Book b3 = new Book(3L,"Kitap-3","Yazar-3");
+        bookService.addBook(b1);
+        bookService.addBook(b2);
+        bookService.addBook(b3);
+
+        boolean silme = bookService.deleteBookById(2L);
+        assertTrue(silme);
+        assertNull(bookService.getBookById(2L));
+
+        assertEquals(bookService.getAllBooks().size(), 2);
+
+        assertEquals(bookService.getBookById(1L),b1);
+        assertEquals(bookService.getBookById(3L),b3);
+    }
 }

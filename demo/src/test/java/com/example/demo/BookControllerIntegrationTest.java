@@ -37,11 +37,11 @@ public class BookControllerIntegrationTest {
     public void addBook_thenGetAllBooks() throws Exception {
         Book b1 = new Book(1L,"Kitap-1","Yazar-1");
         mockMvc.perform(post("/api/books")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(b1)))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(b1)))
                 .andExpect(status().isOk())
-               .andExpect(jsonPath("$.title").value(b1.getTitle()))
-            .andExpect(jsonPath("$.author").value(b1.getAuthor()));
+                .andExpect(jsonPath("$.title").value(b1.getTitle()))
+                .andExpect(jsonPath("$.author").value(b1.getAuthor()));
 
         mockMvc.perform(
                 get("/api/books"))
@@ -99,4 +99,28 @@ public class BookControllerIntegrationTest {
                 .andExpect(content().string(""));
     }
 
+
+    @Test
+    public void addBook_thenDeleteBook_thenGetBook () throws Exception{
+        String uri = "/api/books";
+        Book b1 = new Book(1L,"Karanlik Oda Kurallari","Robin Roe2");
+        mockMvc.perform(post(uri)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(b1)))
+                .andExpect(status().is(200));
+
+        mockMvc.perform(get(uri+"/{id}", b1.getId()))
+                .andExpect(status().is(200))
+                .andExpect(jsonPath("$.id").value(b1.getId()))
+                .andExpect(jsonPath("$.title").value(b1.getTitle()))
+                .andExpect(jsonPath("$.author").value(b1.getAuthor()));
+
+        mockMvc.perform(delete(uri+"/{id}", b1.getId()))
+                .andExpect(status().is(200))
+                .andExpect(content().string("Book Deleted Successfully"));
+
+
+        mockMvc.perform(get(uri+"/{id}", b1.getId()))
+                .andExpect(status().is(404));
+    }
 }
