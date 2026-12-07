@@ -89,6 +89,29 @@ public class BookControllerIntegrationTest {
     }
 
     @Test
+    public void addBook_thenDeleteBook_thenGetBook() throws Exception {
+        Book book = new Book(8L, "Tutunamayanlar", "Oğuz Atay");
+        mockMvc.perform(post("/api/books")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(book)))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/books/{id}", book.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(book.getId()))
+                .andExpect(jsonPath("$.title").value(book.getTitle()))
+                .andExpect(jsonPath("$.author").value(book.getAuthor()));
+
+        mockMvc.perform(delete("/api/books/{id}", book.getId()))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Book Deleted Successfully"));
+
+        mockMvc.perform(get("/api/books/{id}", book.getId()))
+                .andExpect(status().isNotFound())
+                .andExpect(content().string(""));
+    }
+
+    @Test
     public void addBook_InvalidId_ShouldReturnNullBody() throws Exception{
         // BookService.addBook(-1L) null döndürüyor, controller da body olarak null dönecek
         Book b1 = new Book(-5L,"Kitap-1","Yazar-1");
