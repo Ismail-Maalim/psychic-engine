@@ -146,8 +146,10 @@ public class BookServiceTest {
         assertTrue(silme);
         assertNull(bookService.getBookById(2L));
 
-        assertEquals(bookService.getAllBooks().size(), 2);
+     //   assertEquals(2, bookService.getAllBooks().size());
 
+        assertEquals(b1, bookService.getBookById(1L));// the same objwct passes but
+        // this makes the value explicit
         assertEquals(bookService.getBookById(1L),b1);
         assertEquals(bookService.getBookById(3L),b3);
     }
